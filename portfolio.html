@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Editkaro.in — Video Editing & SMM Portfolio</title>
+  <meta name="description" content="Editkaro.in portfolio – short-form, long-form, gaming, football edits, eCommerce ads, documentary style, color grading, anime, and ads." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0e13; --surface:#121620; --muted:#1a2030; --text:#e9eef9; --sub:#a8b3c7; --brand:#6ee7b7; --brand-2:#60a5fa; --ring:#93c5fd; --danger:#ef4444;
+      --radius:18px; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:radial-gradient(1200px 700px at 10% -10%,rgba(96,165,250,.15),transparent),radial-gradient(900px 500px at 110% 0%,rgba(110,231,183,.12),transparent),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans",sans-serif}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1200px;margin-inline:auto;padding:24px}
+
+    /* Navbar */
+    .nav{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,rgba(11,14,19,.92),rgba(11,14,19,.70) 70%,transparent);backdrop-filter:blur(8px);}
+    .nav-inner{display:flex;align-items:center;gap:16px;justify-content:space-between;padding:12px 24px}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.4px}
+    .logo-badge{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:var(--shadow)}
+    .logo span{font-size:18px}
+    .cta{display:flex;gap:10px;align-items:center}
+    .btn{padding:10px 14px;border-radius:12px;background:var(--muted);border:1px solid #252b3d;color:var(--text);cursor:pointer;font-weight:600}
+    .btn:hover{transform:translateY(-1px);filter:brightness(1.1)}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#0b0e13;border:none}
+
+    /* Hero */
+    .hero{display:grid;gap:18px;grid-template-columns:1.3fr .7fr;align-items:center;padding:42px 24px}
+    .hero h1{font-size:clamp(28px,6vw,48px);line-height:1.05;margin:0}
+    .hero p{color:var(--sub);font-size:clamp(14px,2.4vw,16px)}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+    .hero-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+    .pill{font-size:12px;padding:6px 10px;border-radius:999px;background:#111725;border:1px solid #26314a;color:#a9d3ff}
+
+    /* Controls */
+    .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0}
+    .search{flex:1;min-width:220px;display:flex;gap:8px;align-items:center;background:var(--surface);border:1px solid #232a3c;border-radius:14px;padding:10px 12px}
+    .search input{flex:1;background:transparent;border:0;outline:0;color:var(--text)}
+    .chips{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{padding:8px 12px;border-radius:999px;background:var(--muted);border:1px solid #26314a;color:var(--sub);cursor:pointer;font-weight:600}
+    .chip.active{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#0b0e13;border:none}
+    .select{background:var(--surface);border:1px solid #232a3c;border-radius:12px;color:var(--text);padding:10px;min-width:150px}
+    
+    /* Grid */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    .card{position:relative;overflow:hidden;border-radius:18px;background:var(--surface);border:1px solid #232a3c}
+    .thumb{position:relative;aspect-ratio:16/9;background:#0e1420;display:block}
+    .thumb video,.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .badge{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.6);padding:6px 10px;border-radius:999px;font-size:12px;border:1px solid rgba(255,255,255,.25)}
+    .meta{padding:12px 14px}
+    .title{font-weight:700;margin:0 0 6px 0}
+    .desc{margin:0;color:var(--sub);font-size:14px}
+    .play{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:.2s}
+    .card:hover .play{opacity:1;background:linear-gradient(180deg,rgba(0,0,0,.0),rgba(0,0,0,.33))}
+    .play .playbtn{display:grid;place-items:center;width:54px;height:54px;border-radius:999px;background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.2)}
+
+    /* Modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:100;background:rgba(5,8,12,.7);backdrop-filter:blur(6px)}
+    .modal.active{display:flex}
+    .dialog{width:min(1080px,92vw);background:var(--surface);border:1px solid #2c344a;border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+    .dialog header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #273049}
+    .dialog header h3{margin:6px 0;font-size:18px}
+    .dialog .frame{position:relative;background:#000}
+    .dialog .frame iframe,.dialog .frame video{width:100%;height:min(62vh,65vw);display:block}
+    .dialog .about{padding:14px;border-top:1px solid #273049;color:var(--sub)}
+
+    /* Footer */
+    footer{margin:36px 0 24px;color:var(--sub)}
+
+    @media (max-width:920px){
+      .hero{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="nav">
+    <div class="nav-inner container">
+      <a class="logo" href="#">
+        <span class="logo-badge" aria-hidden="true">
+          <!-- Simple EK monogram -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M4 6h10M4 12h7M4 18h10" stroke="#0b0e13" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M14 6l6 6-6 6" stroke="#0b0e13" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>Editkaro<span style="color:var(--brand)">.in</span></span>
+      </a>
+      <div class="cta">
+        <button class="btn" id="themeToggle" aria-label="Toggle theme">🌙</button>
+        <a class="btn primary" href="#contact">Get a Quote</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="container hero">
+    <div>
+      <h1>Social-first video edits that <span style="background:linear-gradient(135deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent">stop the scroll</span>.</h1>
+      <p>We craft thumb‑stopping short‑form, binge‑worthy long‑form, and high‑converting ad creatives. Explore our best work across niches — gaming, sports, e‑commerce, anime, documentary and more.</p>
+      <div class="hero-badges">
+        <span class="pill">Shorts/Reels/TikTok</span>
+        <span class="pill">YouTube Long‑form</span>
+        <span class="pill">eCommerce Ads</span>
+        <span class="pill">Football Edits</span>
+        <span class="pill">Color Grading</span>
+        <span class="pill">Anime AMVs</span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <strong>Tip:</strong> Hover videos to preview. Click to open a lightbox and watch in full. Use filters/search to jump to any category instantly.
+    </div>
+  </section>
+
+  <!-- TOOLBAR -->
+  <section class="container">
+    <div class="toolbar">
+      <div class="search" role="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 21l-4.2-4.2" stroke="#8aa0bf" stroke-width="2" stroke-linecap="round"/><circle cx="11" cy="11" r="7" stroke="#8aa0bf" stroke-width="2"/></svg>
+        <input id="searchInput" placeholder="Search by title, tags or category…" aria-label="Search portfolio"/>
+      </div>
+      <select id="sortSelect" class="select" aria-label="Sort">
+        <option value="latest">Sort: Latest</option>
+        <option value="alpha">Sort: A → Z</option>
+        <option value="category">Sort: Category</option>
+      </select>
+    </div>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <!-- GRID -->
+  <main class="container">
+    <div class="grid" id="grid" aria-live="polite"></div>
+  </main>
+
+  <footer class="container" style="display:flex;justify-content:space-between;gap:12px;align-items:center">
+    <small>© <span id="year"></span> Editkaro.in • Built with ♥ for VaultOfCodes</small>
+    <div style="display:flex;gap:8px;align-items:center">
+      <a href="https://www.instagram.com/" class="pill" title="Instagram">Instagram</a>
+      <a href="https://www.youtube.com/" class="pill" title="YouTube">YouTube</a>
+      <a href="https://twitter.com" class="pill" title="Twitter/X">X</a>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="dialog">
+      <header>
+        <h3 id="mTitle">—</h3>
+        <button class="btn" id="closeModal" aria-label="Close">✕</button>
+      </header>
+      <div class="frame" id="mFrame"></div>
+      <div class="about" id="mAbout"></div>
+    </div>
+  </div>
+
+  <script>
+    const CATEGORIES = [
+      { key: 'short', label: 'Short‑form' },
+      { key: 'long', label: 'Long‑form' },
+      { key: 'gaming', label: 'Gaming' },
+      { key: 'football', label: 'Football' },
+      { key: 'ecom', label: 'eCommerce Ads' },
+      { key: 'docu', label: 'Documentary Style' },
+      { key: 'grading', label: 'Color Grading' },
+      { key: 'anime', label: 'Anime' },
+      { key: 'ads', label: 'Ads' },
+    ];
+
+    // ⚠️ Replace sample URLs with your own YouTube/mp4 links and poster images
+    const ITEMS = [
+      {
+        id: 'v1', title: 'Snack Brand UGC – 12s Hook', cat: 'short',
+        url: 'https://youtu.be/nPfZwuBnKJY?si=eevyymbewRAjp3Z5',
+        poster: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop',
+        desc: 'Fast cuts, captions and emoji overlays. CTR +32% in A/B test.', tags: ['ugc','reels','captions'], date: '2025-08-01'
+      },
+      {
+        id: 'v2', title: 'Creator Vlog – Bali Ep. 03', cat: 'long',
+        url: 'https://youtu.be/rvmEz9RiDZ8?si=XEdwNz4dbF75N1Gr',
+        poster: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop',
+        desc: 'Rhythmic edits, sound design and color consistency across series.', tags: ['youtube','vlog'], date: '2025-07-20'
+      },
+      {
+        id: 'v3', title: 'Valightsorant Highl – Sniper Ace', cat: 'gaming',
+        url: 'https://youtu.be/RbSqaV932Z0?si=2HtmZp-dFZIurerU',
+        poster: 'https://images.unsplash.com/photo-1542751110-97427bbecf20?q=80&w=1200&auto=format&fit=crop',
+        desc: 'Beat‑synced transitions and kinetic typography.', tags: ['montage','sync'], date: '2025-06-12'
+      },
+      {
+        id: 'v4', title: 'Premier League – Counter Attack Edit', cat: 'football',
+        url: 'https://youtu.be/S-yZUla9eTY?si=q_wHJPgviNCmYiHc',
+        poster: 'https://images.unsplash.com/photo-1502877338535-766e1452684a?q=80&w=1200&auto=format&fit=crop',
+        desc: 'Speed ramping, zoom whips and crowd SFX layering.', tags: ['sports','speedramp'], date: '2025-05-28'
+      },
+      {
+        id: 'v5', title: 'DTC Skincare – 15s Conversion Ad', cat: 'ecom',
+        url: 'https://youtu.be/zAmNbs0B2xA?si=EELNIPE668Q5EUeo',
+        poster: 'https://images.unsplash.com/photo-1541647376583-8934aaf3448a?q=80&w=1200&auto=format&fit=crop',
+        desc: 'Hook + problem + solution + CTA. Subtle product polish retouch.', tags: ['ads','ugc','meta'], date: '2025-05-11'
+      },
+      {
+        id: 'v6', title: 'Mini‑Doc: Streets of Old Delhi', cat: 'docu',
+        url: 'https://youtu.be/-SZMEJASeRc?si=hl8G27vB5pC7xqCg',
+        poster: 'https://images.unsplash.com/photo-1483721310020-03333e577078?q=80&w=1200&auto=format&fit=crop',
+        desc: 'Narrative arc with interview cut‑downs and ambient SFX.', tags: ['documentary','sounddesign'], date: '2025-04-09'
+      },
+      {
+        id: 'v7', title: 'Teal & Orange Cinema Grade', cat: 'grading',
+        url: 'https://youtu.be/vHfVI_4unYY?si=iZ-Tnbs-4Ve62XZH',
+        poster: 'https://images.unsplash.com/photo-1517202383675-eb0a6e52a8f2?q=80&w=1200&auto=format&fit=crop',
+        desc: 'Before/after split with custom LUTs and noise reduction.', tags: ['grading','LUT'], date: '2025-03-22'
+      },
+      {
+        id: 'v8', title: 'Anime AMV – Rise', cat: 'anime',
+        url: 'https://youtu.be/V_MX0HiIgRQ?si=0cEGGUnjmqXs6uS9',
+        poster: 'https://images.unsplash.com/photo-1543589077-47d81606c1bf?q=80&w=1200&auto=format&fit=crop',
+        desc: 'Beat‑mapped cuts with manga panel transitions.', tags: ['amv','sync'], date: '2025-02-10'
+      },
+      {
+        id: 'v9', title: 'App Launch – Motion Ad 20s', cat: 'ads',
+        url: 'https://youtu.be/ax5bndrPga4?si=1MY_N7TqO0LtO8ct',
+        poster: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop',
+        desc: 'Product demo + supers + animated UI mockups.', tags: ['motion','saas'], date: '2025-01-05'
+      },
+    ];
+
+    const grid = document.getElementById('grid');
+    const chips = document.getElementById('chips');
+    const searchInput = document.getElementById('searchInput');
+    const sortSelect = document.getElementById('sortSelect');
+
+    const state = { query: '', active: new Set(), sort: 'latest' };
+
+    // Build category chips
+    CATEGORIES.forEach(c => {
+      const el = document.createElement('button');
+      el.className = 'chip'; el.textContent = c.label; el.dataset.key = c.key; el.setAttribute('aria-pressed','false');
+      el.addEventListener('click', () => {
+        if(state.active.has(c.key)) state.active.delete(c.key); else state.active.add(c.key);
+        el.classList.toggle('active');
+        el.setAttribute('aria-pressed', el.classList.contains('active'));
+        render();
+      });
+      chips.appendChild(el);
+    });
+
+    // Search + sort
+    searchInput.addEventListener('input', e => { state.query = e.target.value.toLowerCase(); render(); });
+    sortSelect.addEventListener('change', e => { state.sort = e.target.value; render(); });
+
+    function matches(item){
+      const inCat = state.active.size ? state.active.has(item.cat) : true;
+      const q = state.query;
+      const inSearch = !q || (item.title+" "+item.desc+" "+item.tags.join(" ")+" "+item.cat).toLowerCase().includes(q);
+      return inCat && inSearch;
+    }
+
+    function sorted(list){
+      const arr = [...list];
+      switch(state.sort){
+        case 'alpha': arr.sort((a,b)=>a.title.localeCompare(b.title)); break;
+        case 'category': arr.sort((a,b)=>a.cat.localeCompare(b.cat)||b.date.localeCompare(a.date)); break;
+        default: arr.sort((a,b)=>b.date.localeCompare(a.date));
+      }
+      return arr;
+    }
+
+    function cardTemplate(item){
+      return `
+      <article class="card" data-id="${item.id}" data-cat="${item.cat}">
+        <div class="thumb" aria-label="${item.title}">
+          <img loading="lazy" src="${item.poster}" alt="${item.title} thumbnail" />
+          <span class="badge">${CATEGORIES.find(c=>c.key===item.cat)?.label||item.cat}</span>
+          <div class="play"><div class="playbtn">▶</div></div>
+        </div>
+        <div class="meta">
+          <h3 class="title">${item.title}</h3>
+          <p class="desc">${item.desc}</p>
+        </div>
+      </article>`;
+    }
+
+    function attachCardEvents(article, item){
+      const thumb = article.querySelector('.thumb');
+      let vid; // lazy create a video for hover preview
+      function ensureVideo(){
+        if(vid || !item.url.endsWith('.mp4')) return; // only for mp4
+        const img = thumb.querySelector('img');
+        vid = document.createElement('video');
+        vid.src = item.url; vid.muted = true; vid.playsInline = true; vid.loop = true; vid.preload = 'metadata';
+        vid.style.display = 'none';
+        thumb.insertBefore(vid, img);
+      }
+      thumb.addEventListener('mouseenter', ()=>{ ensureVideo(); if(vid){ vid.style.display='block'; thumb.querySelector('img').style.display='none'; vid.play().catch(()=>{});} });
+      thumb.addEventListener('mouseleave', ()=>{ if(vid){ vid.pause(); vid.currentTime = 0; vid.style.display='none'; thumb.querySelector('img').style.display='block'; } });
+      thumb.addEventListener('click', ()=> openModal(item));
+    }
+
+    function render(){
+      const list = sorted(ITEMS.filter(matches));
+      grid.innerHTML = list.map(cardTemplate).join('');
+      list.forEach((item, i)=> attachCardEvents(grid.children[i], item));
+    }
+
+    // Modal player (YouTube or MP4)
+    const modal = document.getElementById('modal');
+    const mFrame = document.getElementById('mFrame');
+    const mTitle = document.getElementById('mTitle');
+    const mAbout = document.getElementById('mAbout');
+    const closeModalBtn = document.getElementById('closeModal');
+
+    function ytEmbed(url){
+      const idMatch = url.match(/(?:v=|\.be\/)([\w-]{6,})/);
+      if(!idMatch) return null;
+      const id = idMatch[1];
+      return `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen title="YouTube video"></iframe>`;
+    }
+
+    function openModal(item){
+      mTitle.textContent = item.title;
+      const isYT = item.url.includes('youtube.com') || item.url.includes('youtu.be');
+      mFrame.innerHTML = isYT ? ytEmbed(item.url) : `<video src="${item.url}" controls playsinline autoplay></video>`;
+      mAbout.textContent = item.desc + (item.tags?.length? ` • #${item.tags.join(' #')}`:'');
+      modal.classList.add('active');
+    }
+    function closeModal(){
+      modal.classList.remove('active');
+      mFrame.innerHTML='';
+    }
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e)=>{ if(e.target===modal) closeModal(); });
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeModal(); });
+
+    // Theme toggle (light/dark)
+    const themeToggle = document.getElementById('themeToggle');
+    const prefersLight = window.matchMedia('(prefers-color-scheme: light)');
+    function setTheme(light){
+      document.documentElement.style.setProperty('--bg', light?'#f7f9fc':'#0b0e13');
+      document.documentElement.style.setProperty('--surface', light?'#ffffff':'#121620');
+      document.documentElement.style.setProperty('--muted', light?'#eef2ff':'#1a2030');
+      document.documentElement.style.setProperty('--text', light?'#0b1220':'#e9eef9');
+      document.documentElement.style.setProperty('--sub', light?'#475569':'#a8b3c7');
+      themeToggle.textContent = light?'🌞':'🌙';
+    }
+    setTheme(!prefersLight.matches ? false : true);
+    themeToggle.addEventListener('click', ()=>{
+      const isLight = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()==='#f7f9fc';
+      setTheme(!isLight);
+    });
+
+    // Boot
+    render();
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
